@@ -1,0 +1,13 @@
+<div class="grid">
+{% for book in books %}
+  <a class="card" href="{% url 'detail' book.pk %}">
+    {% include "cover.html" %}
+    <div class="info">
+      <span class="status {% if book.busy %}busy{% endif %}">{% if book.busy %}Выдана{% else %}Доступна{% endif %}</span>
+      <h3>{{ book.title }}</h3>
+      <p>{{ book.author }}</p>
+      <span>{{ book.category }} · {{ book.year }}</span>
+    </div>
+  </a>
+{% empty %}<p>Книги не найдены. Попробуйте изменить параметры поиска.</p>{% endfor %}
+</div>

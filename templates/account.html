@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<h1>Личный кабинет</h1>
+<p>Читатель — {{ user.username }} · На сайте с {{ user.date_joined|date:"d.m.Y" }}</p>
+<div class="row">
+  {% if history %}<h2>История выдач</h2><a href="{% url 'profile' %}">Сейчас читаю</a>
+  {% else %}<h2>Сейчас читаю</h2><a href="{% url 'history' %}">История выдач →</a>{% endif %}
+</div>
+{% for item in items %}
+  <div class="panel row">
+    <div>
+      <a href="{% url 'detail' item.book.pk %}">{{ item.book.title }}</a>
+      <p>{{ item.book.author }} · Выдана {{ item.issued_on|date:"d.m.Y" }}</p>
+    </div>
+    {% if item.returned_on %}
+      <span class="status">Возвращена {{ item.returned_on|date:"d.m.Y" }}</span>
+    {% else %}
+      <form method="post" action="{% url 'return' item.pk %}">{% csrf_token %}<button>Вернуть книгу</button></form>
+    {% endif %}
+  </div>
+{% empty %}
+  <p>Здесь пока нет книг. <a href="{% url 'catalog' %}">Перейти в каталог</a></p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+<h1>Статистика библиотеки</h1>
+<div class="grid">
+  <div class="panel">Всего книг<strong>{{ totals.count }}</strong></div>
+  <div class="panel">В среднем страниц<strong>{{ totals.average|floatformat:1|default:"—" }}</strong></div>
+  <div class="panel">Максимум страниц<strong>{{ totals.maximum|default:"—" }}</strong></div>
+</div>
+<h2>Книги по категориям</h2>
+{% for category in categories %}
+  <a class="panel row" href="{% url 'catalog' %}?category={{ category.pk }}">{{ category }} <span>{{ category.total }}</span></a>
+{% empty %}<p>Категорий пока нет.</p>{% endfor %}
+{% endblock %}

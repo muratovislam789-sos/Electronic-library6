@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Каталог{% endblock %}
+{% block content %}
+<div class="row"><h1>Каталог книг</h1>
+{% if user.is_superuser %}<a class="btn" href="{% url 'add' %}">+ Добавить книгу</a>{% endif %}</div>
+<form method="get" class="panel filters">
+  <label>Поиск<input type="search" name="q" value="{{ request.GET.q }}" placeholder="Название или автор"></label>
+  <label>Категория<select name="category">
+    <option value="">Все категории</option>
+    {% for category in categories %}
+      <option value="{{ category.pk }}" {% if request.GET.category == category.pk|stringformat:"s" %}selected{% endif %}>{{ category }}</option>
+    {% endfor %}
+  </select></label>
+  <label>Сортировка<select name="sort">
+    <option value="title">Название А–Я</option>
+    <option value="-title" {% if request.GET.sort == "-title" %}selected{% endif %}>Название Я–А</option>
+    <option value="-year" {% if request.GET.sort == "-year" %}selected{% endif %}>Сначала новые</option>
+    <option value="year" {% if request.GET.sort == "year" %}selected{% endif %}>Сначала старые</option>
+  </select></label>
+  <button>Найти</button><a class="btn soft" href="{% url 'catalog' %}">Сбросить</a>
+</form>
+{% include "cards.html" %}
+{% endblock %}

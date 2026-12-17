@@ -1,0 +1,9 @@
+<div class="cover color{{ book.pk|divisibleby:'2'|yesno:'2,1' }} {% if book.pk|divisibleby:'3' %}gold{% endif %}" aria-hidden="true">
+  <b>{{ book.title|truncatechars:32 }}</b>
+  <svg viewBox="0 0 100 78">
+    <circle cx="65" cy="28" r="18" fill="#ffdb91"/>
+    <path d="M0 53Q30 10 70 55L100 41V78H0" fill="#fff" opacity=".5"/>
+    <path d="M0 68Q35 75 61 54T100 43V78H0" fill="#112451" opacity=".75"/>
+    <path d="M0 75Q45 52 100 73" fill="none" stroke="#fff" opacity=".65"/>
+  </svg>
+</div>

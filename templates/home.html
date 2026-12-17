@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <small>Электронная библиотека</small>
+    <h1>Что почитаем<br>сегодня?</h1>
+    <p>Выбирайте книги и следите за историей чтения в личном кабинете.</p>
+    <a class="btn" href="{% url 'catalog' %}">Открыть каталог &nbsp; →</a>
+  </div>
+  <svg viewBox="0 0 400 290" aria-hidden="true">
+    <circle cx="211" cy="149" r="134" fill="#cadaff"/>
+    <ellipse cx="208" cy="256" rx="163" ry="13" fill="#b5c9f5"/>
+    <g transform="translate(76 46)">
+      <rect x="0" y="28" width="54" height="181" rx="6" fill="#2147af"/>
+      <path d="M7 43H47M7 48H47M7 192H47" stroke="#a8ceff" stroke-width="3"/>
+      <path d="M27 72L40 95L27 118L14 95Z" fill="#ffcc76"/>
+      <rect x="56" width="64" height="209" rx="6" fill="#3977ee"/>
+      <path d="M65 17H111M65 186H111M65 193H111" stroke="white" stroke-width="3"/>
+      <circle cx="88" cy="60" r="13" fill="#eff7ff"/>
+      <rect x="122" y="53" width="39" height="156" rx="5" fill="#ffaf71"/>
+      <path d="M141 76V174" stroke="#fff0ce" stroke-width="7"/>
+      <g transform="translate(165 34) rotate(-17)">
+        <rect width="56" height="183" rx="6" fill="#173674"/>
+        <path d="M7 15H49M7 21H49M7 162H49M7 168H49" stroke="#ffcb80" stroke-width="3"/>
+        <path d="M28 57L33 83L47 89L33 95L28 120L23 95L9 89L23 83Z" fill="#ffcb80"/>
+      </g>
+    </g>
+    <path d="M44 109l5 15 14 5-14 5-5 15-5-15-14-5 14-5ZM326 28l5 18 16 5-16 5-5 18-5-18-16-5 16-5Z" fill="#396bea"/>
+  </svg>
+</section>
+<div class="row"><h2>Новые поступления</h2><a href="{% url 'catalog' %}">Все книги →</a></div>
+{% include "cards.html" %}
+{% endblock %}

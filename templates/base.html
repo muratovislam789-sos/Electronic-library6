@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Главная{% endblock %} · Читальня</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="logo" href="{% url 'home' %}">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+      <rect width="34" height="34" rx="9" fill="#2456d9"/>
+      <path d="M6 9Q12 8 16 12V26Q12 22 6 23ZM28 9Q22 8 18 12V26Q22 22 28 23Z" fill="white"/>
+    </svg>Читальня
+  </a>
+  <a href="{% url 'catalog' %}">Каталог</a>
+  <a href="{% url 'statistics' %}">Статистика</a>
+  <div class="actions">
+    {% if user.is_authenticated %}
+      {% if user.is_superuser %}<a href="{% url 'admin:index' %}">Админка</a>{% endif %}
+      <a href="{% url 'profile' %}">Мой кабинет</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="soft">Выйти</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a>
+      <a class="btn" href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+  </div>
+</nav></header>
+<main class="wrap">
+  {% for message in messages %}<p role="status" class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
